@@ -1,12 +1,35 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Noto_Sans_Thai, Poppins } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-// Poster theme: Poppins for headings, Inter for Latin text, Noto Sans Thai for Thai. next/font downloads them at build time and
-// serves them from this site, so the venue's network never has to reach Google Fonts.
-const poppins = Poppins({ weight: ['500', '600', '700'], subsets: ['latin'], variable: '--font-poppins', display: 'swap' });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const thai = Noto_Sans_Thai({ subsets: ['thai', 'latin'], weight: ['400', '600', '700', '800'], variable: '--font-thai', display: 'swap' });
+// Poster theme: Poppins for headings, Inter for Latin text, Noto Sans Thai for Thai. The font files live in app/fonts
+// and are served from this site, so neither the build nor the venue's network has to reach Google Fonts.
+const poppins = localFont({
+  src: [
+    { path: './fonts/Poppins-Medium.woff', weight: '500', style: 'normal' },
+    { path: './fonts/Poppins-SemiBold.woff', weight: '600', style: 'normal' },
+    { path: './fonts/Poppins-Bold.woff', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-poppins',
+  display: 'swap',
+});
+const inter = localFont({
+  src: [
+    { path: './fonts/Inter-Regular.woff', weight: '400', style: 'normal' },
+    { path: './fonts/Inter-Medium.woff', weight: '500', style: 'normal' },
+    { path: './fonts/Inter-SemiBold.woff', weight: '600', style: 'normal' },
+    { path: './fonts/Inter-Bold.woff', weight: '700', style: 'normal' },
+    { path: './fonts/Inter-ExtraBold.woff', weight: '800', style: 'normal' },
+  ],
+  variable: '--font-inter',
+  display: 'swap',
+});
+const thai = localFont({
+  src: './fonts/NotoSansThai-Variable.woff',
+  weight: '100 900',
+  variable: '--font-thai',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Samaggi University Challenge — Results',
