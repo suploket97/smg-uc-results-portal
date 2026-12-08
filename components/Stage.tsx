@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { fmtDate } from '@/lib/labels';
 import type { AppState } from '@/lib/types';
 import { Wordmark } from './Wordmark';
+import { ShapeBand } from './brand';
 
 /**
  * A fixed 1920×1080 canvas scaled to fit any window (letterboxed).
@@ -45,6 +46,8 @@ export function Stage({
     >
       <div className="stage" style={{ transform: `translate(${box.x}px, ${box.y}px) scale(${box.s})`, visibility: box.s ? 'visible' : 'hidden' }}>
         <div className="stage-head">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/crest.png" alt="" className="stage-crest" />
           <div>
             <div className="ev"><Wordmark name={state?.event.name} /></div>
             <div className="title">{title}</div>
@@ -53,6 +56,7 @@ export function Stage({
         </div>
         <div className="stage-rule" />
         <div className="stage-body">{children}</div>
+        <ShapeBand size={32} count={64} className="stage-band" />
         <div className="stage-foot">
           <span>{offline ? <span className="offline">● Connection lost, retrying…</span> : null}</span>
         </div>

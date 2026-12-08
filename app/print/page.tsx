@@ -13,7 +13,9 @@ const VERSION = 'v2026-10';
 function Head({ code, title }: { code: string; title: string }) {
   return (
     <header className="fd-head">
-      <div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/crest.png" alt="" className="fd-crest" />
+      <div style={{ marginRight: 'auto' }}>
         <div className="fd-mark"><span>SAMAGGI</span> UNIVERSITY CHALLENGE</div>
         <h1 className="fd-title">{title}</h1>
       </div>

@@ -20,7 +20,7 @@ export default function AdminHome() {
   return (
     <AdminShell state={state}>
       <div className="card">
-        <h1><Wordmark name={state.event.name} /></h1>
+        <h1><Wordmark name={state.event.name} crest /></h1>
         <div className="muted">{fmtDate(state.event.date) || 'No date set'} · {state.event.drawMode === 'manual' ? 'Manual draw' : 'On-screen random draw'}</div>
       </div>
 
