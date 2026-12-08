@@ -1,16 +1,37 @@
 import Link from 'next/link';
-import { Wordmark } from '@/components/Wordmark';
+import { Crest, ShapeBand } from '@/components/brand';
+
+// Same layout as the qualifying round's front page: one screen, no scrolling.
+const CARDS = [
+  { href: '/screen', title: 'Big screens', body: 'Draw, bracket, next match and results for the projector.', cta: 'Open screens' },
+  { href: '/admin', title: 'Admin', body: 'Import the qualifying results, run the draw, enter scores, export.', cta: 'Admin login' },
+  { href: '/print', title: 'Printable results', body: 'Forms F1–F3 for printing or saving as PDF.', cta: 'Open forms' },
+];
 
 export default function Home() {
   return (
-    <main className="admin-main" style={{ paddingTop: 40 }}>
-      <h1 style={{ fontSize: '3rem' }}><Wordmark crest /></h1>
-      <p className="muted">Results Portal</p>
-      <div className="screens" style={{ marginTop: 24 }}>
-        <Link href="/screen"><b>Big screens</b><span className="muted small">Draw, bracket, next match, results</span></Link>
-        <Link href="/admin"><b>Admin</b><span className="muted small">Import, draw, scores, export</span></Link>
-        <Link href="/print"><b>Printable results</b><span className="muted small">For printing or saving as PDF</span></Link>
-      </div>
-    </main>
+    <div className="home">
+      <ShapeBand size={48} />
+      <main className="home-main">
+        <div className="home-head">
+          <Crest size={88} />
+          <h1 className="home-title">
+            <span className="wm-a">Samaggi</span> University Challenge
+            <span className="home-sub">Results Portal</span>
+          </h1>
+        </div>
+        <p className="home-lead muted">The draw, the bracket and every result of the knockout rounds, on the big screen and on paper.</p>
+        <div className="home-cards">
+          {CARDS.map((c) => (
+            <Link key={c.href} href={c.href} className="home-card">
+              <b>{c.title}<span aria-hidden className="home-arrow">→</span></b>
+              <span className="muted">{c.body}</span>
+              <span className="home-cta">{c.cta} →</span>
+            </Link>
+          ))}
+        </div>
+      </main>
+      <ShapeBand size={48} start={8} />
+    </div>
   );
 }
