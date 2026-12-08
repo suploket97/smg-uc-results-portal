@@ -284,7 +284,25 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .screens { display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 640px) { .screens { grid-template-columns: 1fr 1fr; } }
 .screens a { display: block; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); text-decoration: none; color: var(--text); }
-.screens a b { font-family: var(--font-head); text-transform: uppercase; font-size: 1.6rem; font-weight: 400; color: var(--accent); display: block; }
+.screens a b { font-family: var(--font-head); text-transform: uppercase; font-size: 1.6rem; font-weight: 700; color: var(--accent); display: block; }
+
+/* ---- Front page (/): one screen, same layout and type as the qualifying round's front page ---- */
+.home { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
+.home-main { flex: 1; width: 100%; max-width: 1024px; margin: 0 auto; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center; }
+.home-head { display: flex; align-items: center; gap: 24px; }
+.home-title { margin: 0; font-size: clamp(1.9rem, 4.2vw, 3.75rem); line-height: 1.05; letter-spacing: 0.01em; }
+.home-sub { display: block; margin-top: 8px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.3em; color: var(--muted); }
+.home-lead { margin: 16px 0 0; max-width: 36rem; font-size: 1.05rem; line-height: 1.5; }
+.home-cards { margin-top: 28px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+.home-card { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(135deg, var(--bg-3), var(--bg-2)); color: var(--text); text-decoration: none; transition: transform .15s, border-color .15s; }
+.home-card:hover { transform: translateY(-2px); border-color: var(--muted); }
+.home-card b { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-head); font-weight: 700; text-transform: uppercase; font-size: 1.6rem; line-height: 1.1; color: var(--accent); }
+.home-card .muted { font-size: 0.95rem; line-height: 1.45; }
+.home-cta { margin-top: auto; padding-top: 14px; font-weight: 600; color: var(--accent); }
+.home-arrow { display: none; font-size: 1.2rem; }
+@media (max-height: 700px) { .home-lead { display: none; } .home-cards { margin-top: 20px; } }
+@media (min-width: 768px) { .home-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .home-head { gap: 14px; } .home-head img { width: 64px !important; height: 64px !important; } .home-lead { font-size: 0.95rem; } .home-card { padding: 14px 16px; } .home-card b { font-size: 1.35rem; } .home-cta { display: none; } .home-arrow { display: inline; } }
 
 /* ---------------------------------------------------------------- print: record forms F1–F3 (EN, v2026-10) */
 .print-page {
