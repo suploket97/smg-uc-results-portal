@@ -16,7 +16,8 @@ export default function Home() {
         <div className="home-head">
           <Crest size={88} />
           <h1 className="home-title">
-            <span className="wm-a">Samaggi</span> University Challenge
+            <span className="wm-a" style={{ display: 'block' }}>Samaggi</span>
+            <span style={{ display: 'block' }}>University Challenge</span>
             <span className="home-sub">Results Portal</span>
           </h1>
         </div>
