@@ -5,6 +5,7 @@ import { useAppState, post } from '@/lib/client';
 import { firstRoundCode, slotLabel } from '@/lib/bracket';
 import { matchLabel } from '@/lib/labels';
 import type { AppState, Placement } from '@/lib/types';
+import { ShapeBand } from '@/components/brand';
 
 // Reveal timelines (ms).
 // Random draw: names spin first, because the computer is doing the drawing.
@@ -138,6 +139,7 @@ export default function DrawScreen() {
               return <>{lbl}<span className="sub">{r.label.en} · side {current.p.slot % 2 ? 'A' : 'B'}</span></>;
             })()}
           </div>
+          <ShapeBand size={96} on="navy" start={4} count={24} className="dr-band" />
         </div>
       )}
 
