@@ -387,3 +387,26 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 
 /* Poster theme: text that sits on the navy draw overlay */
 .dr-overlay .dr-no { color: var(--mist); }
+
+/* ---- Big screens, matched to the approved designs (2026-12-10) ---- */
+/* The draw: a band of poster shapes along the bottom of the reveal. */
+.dr-overlay .dr-band { position: absolute; left: 0; right: 0; bottom: 0; }
+.dr-overlay .dr-no { display: inline-block; background: #14365a; color: #fbfaf7; border-radius: 999px; padding: 6px 22px; font-size: 34px; }
+/* Next match: team numbers as small chips, VS in a navy circle. */
+.nm .round { color: var(--muted); letter-spacing: 0.14em; font-size: 54px; }
+.nm .team { font-family: var(--font-head); text-transform: uppercase; font-weight: 700; color: var(--text); }
+.nm-no { display: table; margin-left: auto; margin-right: auto; font-family: var(--font-body); font-size: 28px; color: var(--text); background: var(--sand); border-radius: 10px; padding: 4px 14px; margin-bottom: 14px; letter-spacing: 0; }
+.nm .vs { width: 170px; height: 170px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 72px; display: grid; place-items: center; justify-self: center; }
+/* Results: names above the steps; the step carries the place and the number. */
+.podium .pod-col { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 16px; text-align: center; min-width: 0; }
+.podium .pod-col > .name { font-family: var(--font-head); font-weight: 700; text-transform: uppercase; font-size: 48px; line-height: 1.08; color: var(--text); overflow-wrap: anywhere; }
+.podium .pod { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; border-radius: 22px 22px 0 0; border: none; padding: 26px 20px; }
+.podium .pod .place { font-size: 24px; letter-spacing: 0.18em; }
+.podium .pod .rank { font-family: var(--font-head); font-weight: 700; font-size: 110px; line-height: 1; margin-top: 8px; }
+.podium .pod.first { height: 62%; background: var(--accent); }
+.podium .pod.first .place { color: var(--gold); font-size: 26px; }
+.podium .pod.first .rank { color: var(--gold); font-size: 130px; }
+.podium .pod.second { height: 44%; background: var(--sand); }
+.podium .pod.second .place, .podium .pod.second .rank { color: var(--text); }
+.podium .pod.third { height: 34%; background: #ecd5bf; }
+.podium .pod.third .place, .podium .pod.third .rank { color: #8a4f22; }

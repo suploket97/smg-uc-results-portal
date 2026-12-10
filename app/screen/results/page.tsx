@@ -38,9 +38,10 @@ export default function ResultsScreen() {
     <Stage state={state} title="RESULTS" offline={offline}>
       {done && (
         <div className="podium" style={{ height: 400 }}>
-          <div className="pod second"><div className="place">RUNNER-UP</div><div className="name">{name(p!.runnerUp)}</div></div>
-          <div className="pod first"><div className="place">CHAMPION</div><div className="name">{name(p!.champion)}</div></div>
-          <div className="pod third"><div className="place">THIRD PLACE</div><div className="name">{p!.third ? name(p!.third) : '—'}</div></div>
+          {/* As in the design: each name stands on its own step of the podium. */}
+          <div className="pod-col"><div className="name">{name(p!.runnerUp)}</div><div className="pod second"><div className="place">RUNNER-UP</div><div className="rank">2</div></div></div>
+          <div className="pod-col"><div className="name">{name(p!.champion)}</div><div className="pod first"><div className="place">CHAMPION</div><div className="rank">1</div></div></div>
+          <div className="pod-col"><div className="name">{p!.third ? name(p!.third) : '—'}</div><div className="pod third"><div className="place">THIRD PLACE</div><div className="rank">3</div></div></div>
         </div>
       )}
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, top: done ? 430 : 0 }}>
